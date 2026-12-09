@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN" data-type="software">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="software">
+  <meta name="description" content="用口令解锁账本快照，离线查看月度收支。">
+  <meta name="theme-color" content="#13352c">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="随身账本">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>随身账本</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icon-180.png">
+  <link rel="icon" href="./icon-192.png" type="image/png">
+  <link rel="stylesheet" href="./mobile.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <a class="skip control" href="#main">跳到内容</a>
+    <div class="wrap brand"><img src="./icon-180.png" alt="" width="40" height="40"><h1>随身账本</h1></div>
+    <div class="wrap status" id="offline" role="status">正在准备离线文件…</div>
+    <div class="wrap status" id="snapshot-status" hidden></div>
+  </header>
+  <main class="wrap" id="main" tabindex="-1">
+    <section id="locked" aria-labelledby="unlock-heading">
+      <h2 id="unlock-heading">解锁账本</h2>
+      <p class="quiet">输入生成手机站时设置的口令。在 iPhone 上可用 Safari 将账本添加到主屏幕。</p>
+      <form id="unlock" method="post">
+        <input class="sr-only" type="text" name="username" autocomplete="username" value="随身账本" aria-label="随身账本用户名" tabindex="-1" readonly>
+        <label for="passphrase">手机站口令</label>
+        <input id="passphrase" type="password" name="passphrase" autocomplete="current-password" autocapitalize="off" spellcheck="false" required maxlength="1024">
+        <button class="control main-action" type="submit">解锁账本</button>
+        <p id="unlock-feedback" class="error" role="alert"></p>
+      </form>
+    </section>
+    <section id="unlocked" hidden aria-label="月度账本">
+      <div class="controls">
+        <label class="sr-only" for="month">月份</label>
+        <select id="month"></select>
+        <button class="control" id="privacy" type="button" aria-pressed="false">隐藏金额</button>
+        <button class="control" id="lock" type="button">锁定</button>
+      </div>
+      <div id="view"></div>
+    </section>
+  </main>
+  <nav id="nav" aria-label="手机账本导航" hidden>
+    <div class="wrap nav-inner">
+      <button type="button" data-page="overview">概览</button>
+      <button type="button" data-page="categories">分类</button>
+      <button type="button" data-page="wallet">月结</button>
+      <button type="button" data-page="transactions">明细</button>
+    </div>
+  </nav>
+  <dialog id="detail" aria-labelledby="detail-title">
+    <header><h2 id="detail-title">交易详情</h2><form method="dialog"><button class="control" type="submit">关闭</button></form></header>
+    <div id="detail-content"></div>
+  </dialog>
+</body>
+</html>
